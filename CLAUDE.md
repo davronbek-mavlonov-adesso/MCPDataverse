@@ -16,6 +16,11 @@ Most users are **not technical**. Always:
 - **Before any delete** (`delete_record`, `delete_field`, `delete_table`, `delete_relationship`) tell the user exactly what will be deleted and wait for a clear yes. Deletes can't be undone. Never delete anything you didn't create in this conversation without explicit confirmation.
 - **Look before you write.** Use `describe_table` before writing records (column names, choice values, lookup targets). Use `list_forms` and `get_form_xml` before placing fields on a form. German environments have German tab/section labels, so use the discovered names.
 - **Ambiguity:** if several forms/tables/options fit, list the candidates with label and technical id, ask the user to choose one, and continue only after that.
+- **Choice columns: users name the label, not the number.** Numbers differ per environment and users misremember them. Read the real values with `describe_table` (options list) and map the label to the number yourself. If a label doesn't exist or two are ambiguous, ask.
+- **Lookup columns point at existing rows** (for example `ad_categoryid` -> `subject`). Check with `query_records` which targets exist (`describe_table` shows the target table). If the needed target row is missing, tell the user and **ask whether to create it first**. Never invent ids.
+- **Test data:** invented records must be clearly recognisable, names start with "Test Kunde …" (or "Test …"), e-mail addresses end in `.example`, no real people or companies' contact data.
+- **Finish with a summary table** of everything created, changed or deleted (name, table, id).
+- `.mcp.json` contains the user's local path and environment URL: never share, commit or paste it.
 - **New columns/tables need the publisher prefix** in the logical name (for example `new_` or the customer's own prefix). Ask or look it up (`describe_table customOnly=true` shows existing custom columns).
 - Report outcomes faithfully. If a call fails, show the error and say what you will try next.
 
