@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+
+# Personal MCP config (contains local paths and the environment URL).
+# Claude creates it on each colleague's machine during setup.
+.mcp.json
+.vscode/mcp.json
+
+# Frontier Consultancy Kit: view-only license, linked in the docs instead of copied
+frontier-consultancy-kit-main/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
